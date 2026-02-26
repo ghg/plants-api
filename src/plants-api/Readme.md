@@ -8,6 +8,56 @@ You may also have a test project depending on the options selected.
 
 The generated function handler is a simple method accepting a string argument that returns the uppercase equivalent of the input string. Replace the body of this method, and parameters, to suit your needs. 
 
+## Running Locally with AWS SAM CLI
+
+The easiest way to test your Lambda function locally is using the AWS Serverless Application Model (SAM) CLI.
+
+### Prerequisites
+1. Install AWS SAM CLI: https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/install-sam-cli.html
+2. Install Docker or Podman (SAM uses containers to run Lambda locally)
+3. Have AWS credentials configured (or use `--profile` flag)
+
+### Quick Start
+
+1. **Build the project**:
+   ```bash
+   sam build
+   ```
+
+2. **Start local API Gateway and Lambda**:
+   ```bash
+   sam local start-api
+   ```
+
+3. **Test your function**:
+   ```bash
+   curl -X POST http://localhost:3000/ -d '{"input":"hello world"}'
+   ```
+
+### Invoke Individual Lambda Function
+
+To invoke your Lambda function directly (without API Gateway):
+
+```bash
+sam local invoke "Function" -e events/event.json
+```
+
+Create an `events/event.json` file with sample Lambda event data:
+```json
+{
+  "input": "hello world"
+}
+```
+
+### Debugging
+
+Start SAM with debugging enabled:
+```bash
+sam local start-api -d 5858
+```
+
+Then attach your debugger to port 5858.
+
 ## Here are some steps to follow from Visual Studio:
 
 To deploy your function to AWS Lambda, right click the project in Solution Explorer and select *Publish to AWS Lambda*.
